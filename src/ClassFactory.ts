@@ -35,3 +35,18 @@ export const ClassFactory:TClassFactory =  (className:string):any => {
     }
     return _classFactory;
 };
+
+/**
+ * Returns whether ClassFactory can resolve className without throwing.
+ * Null and undefined inputs keep the same error contract as ClassFactory.
+ */
+export const isClassFactory = (className: string): boolean => {
+    if (typeof className === "undefined" || className === null) {
+        throw Error ("You need to pass a parameter {className}");
+    }
+    try {
+        return typeof ClassFactory(className) !== "undefined";
+    } catch {
+        return false;
+    }
+};
