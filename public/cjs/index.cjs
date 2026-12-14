@@ -1078,7 +1078,7 @@ var init_Class = __esm({
 });
 
 // src/ClassFactory.ts
-var ClassFactory;
+var ClassFactory, isClassFactory;
 var init_ClassFactory = __esm({
   "src/ClassFactory.ts"() {
     "use strict";
@@ -1113,6 +1113,16 @@ var init_ClassFactory = __esm({
       }
       return _classFactory;
     }, "ClassFactory");
+    isClassFactory = /* @__PURE__ */ __name((className) => {
+      if (typeof className === "undefined" || className === null) {
+        throw Error("You need to pass a parameter {className}");
+      }
+      try {
+        return typeof ClassFactory(className) !== "undefined";
+      } catch {
+        return false;
+      }
+    }, "isClassFactory");
   }
 });
 
@@ -1448,6 +1458,7 @@ var init_ConfigSettings = __esm({
           "componentsBasePath": "",
           "delayForReady": 0,
           "preserveComponentBodyTag": false,
+          "inferWidgetsComponentClassNames": false,
           "useConfigService": false,
           "routingWay": "hash",
           "useSDK": true,
@@ -5174,6 +5185,7 @@ __export(index_exports, {
   getDocumentLayout: () => getDocumentLayout,
   global: () => _top,
   isBrowser: () => isBrowser,
+  isClassFactory: () => isClassFactory,
   isNodeCommonJS: () => isNodeCommonJS,
   isQCObjects_Class: () => isQCObjects_Class,
   isQCObjects_Object: () => isQCObjects_Object,
@@ -5690,6 +5702,8 @@ init_DOMCreateElement();
 init_Export();
 init_introspection();
 init_platform();
+init_CONFIG();
+init_ClassFactory();
 var QCObjectsWidgetNode = class {
   static {
     __name(this, "QCObjectsWidgetNode");
@@ -5926,6 +5940,12 @@ var QCObjectsWidgetNode = class {
     throw new Error("Method not implemented.");
   }
 };
+var _inferWidgetComponentClassName_ = /* @__PURE__ */ __name((componentName) => {
+  const pascalCaseComponentName = componentName.split("-").map((word) => {
+    return word.charAt(0).toUpperCase() + word.slice(1);
+  }).join("");
+  return isClassFactory(pascalCaseComponentName) ? pascalCaseComponentName : "Component";
+}, "_inferWidgetComponentClassName_");
 var _ComponentWidget_;
 if (isBrowser) {
   _ComponentWidget_ = class _ComponentWidget_ extends HTMLElement {
@@ -5941,6 +5961,9 @@ if (isBrowser) {
       componentBody.setAttribute("name", componentName);
       if (!componentWidget.hasAttribute("shadowed")) {
         componentBody.setAttribute("shadowed", "true");
+      }
+      if (CONFIG.get("inferWidgetsComponentClassNames", false) && !componentWidget.hasAttribute("componentClass")) {
+        componentBody.setAttribute("componentClass", _inferWidgetComponentClassName_(componentName));
       }
       __enabled__atributes__.forEach((attributeName) => {
         if (componentWidget.hasAttribute(attributeName)) {
@@ -6555,6 +6578,7 @@ init_top();
   getDocumentLayout,
   global,
   isBrowser,
+  isClassFactory,
   isNodeCommonJS,
   isQCObjects_Class,
   isQCObjects_Object,
