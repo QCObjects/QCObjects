@@ -4,6 +4,8 @@ import { _DOMCreateElement } from "./DOMCreateElement";
 import { Export } from "./Export";
 import { _protected_code_ } from "./introspection";
 import { isBrowser } from "./platform";
+import { CONFIG } from "./CONFIG";
+import { isClassFactory } from "./ClassFactory";
 import { I_ComponentWidget_ } from "types";
 
 class QCObjectsWidgetNode {
@@ -483,6 +485,13 @@ class QCObjectsWidgetNode {
 
 }
 
+export const _inferWidgetComponentClassName_ = (componentName: string): string => {
+  const pascalCaseComponentName = componentName.split("-").map((word) => {
+    return word.charAt(0).toUpperCase() + word.slice(1);
+  }).join("");
+  return isClassFactory(pascalCaseComponentName) ? pascalCaseComponentName : "Component";
+};
+
 export let _ComponentWidget_:CustomElementConstructor;
 if (isBrowser) {
   _ComponentWidget_ = class _ComponentWidget_ extends HTMLElement implements I_ComponentWidget_ {
@@ -496,6 +505,9 @@ if (isBrowser) {
   
       if (!componentWidget.hasAttribute("shadowed")) {
         componentBody.setAttribute("shadowed", "true");
+      }
+      if (CONFIG.get("inferWidgetsComponentClassNames", false) && !componentWidget.hasAttribute("componentClass")) {
+        componentBody.setAttribute("componentClass", _inferWidgetComponentClassName_(componentName));
       }
       __enabled__atributes__.forEach( (attributeName) => {
         if (componentWidget.hasAttribute(attributeName)) {

@@ -45,7 +45,7 @@ export { waitUntil } from "./waitUntil";
 export { _Cast, _CastProps } from "./Cast";
 export { isQCObjects_Class, isQCObjects_Object } from "./isQCObjects";
 export { Package } from "./Package";
-export { ClassFactory } from "./ClassFactory";
+export { ClassFactory, isClassFactory } from "./ClassFactory";
 export { Export } from "./Export";
 export { Class } from "./Class";
 export { InheritClass } from "./InheritClass";

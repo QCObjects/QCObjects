@@ -252,6 +252,7 @@ declare module "ConfigSettings" {
         componentsBasePath: string;
         delayForReady: number;
         preserveComponentBodyTag: false;
+        inferWidgetsComponentClassNames: boolean;
         useConfigService: false;
         routingWay: string;
         useSDK: boolean;
@@ -684,6 +685,11 @@ declare module "PrimaryCollections" {
 declare module "ClassFactory" {
     import { TClassFactory } from "types";
     export const ClassFactory: TClassFactory;
+    /**
+     * Returns whether ClassFactory can resolve className without throwing.
+     * Null and undefined inputs keep the same error contract as ClassFactory.
+     */
+    export const isClassFactory: (className: string) => boolean;
 }
 declare module "mathFunctions" {
     export const __to_number: (value: any) => number;
@@ -951,6 +957,7 @@ declare module "SourceCSS" {
     }
 }
 declare module "WidgetsFactory" {
+    export const _inferWidgetComponentClassName_: (componentName: string) => string;
     export let _ComponentWidget_: CustomElementConstructor;
     export const RegisterWidget: (widgetName: string) => void;
     export const RegisterWidgets: (...args: string[]) => void;
@@ -1041,7 +1048,7 @@ declare module "QCObjects" {
     export { _Cast, _CastProps } from "Cast";
     export { isQCObjects_Class, isQCObjects_Object } from "isQCObjects";
     export { Package } from "Package";
-    export { ClassFactory } from "ClassFactory";
+    export { ClassFactory, isClassFactory } from "ClassFactory";
     export { Export } from "Export";
     export { Class } from "Class";
     export { InheritClass } from "InheritClass";

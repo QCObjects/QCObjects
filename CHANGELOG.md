@@ -928,3 +928,10 @@ This is an automatic Changelog history of versions generated using the command: 
 	- upgrade node
 	- v2.4-beta version
 	- workflows limited to branches
+
+## v2.8.0
+
+	- Add opt-in smart-widget `componentClass` inference behind `inferWidgetsComponentClassNames` (default `false`).
+	- Infer registered PascalCase class names during widget upgrade, falling back to base `Component` when no inferred class is registered.
+	- Preserve explicit `componentClass` values and leave ordinary component tags unchanged.
+	- Add the `isClassFactory` boolean resolution probe and smart-widget inference specifications.
