@@ -1,3 +1,9 @@
+## v2.8.1
+
+	- build: delegate the canonical Core pipeline to qcobjects build:core from
+	  qcobjects-cli 2.8.0, including declarations, coverage, all bundles, and
+	  idempotent declaration/source-map post-processing
+
 [33m[INFO] qcobjects-sdk is Installed.[0m
 [33m[INFO] Importing SDK... qcobjects-sdk[0m
 [33m[INFO] qcobjects-sdk is Installed.[0m
