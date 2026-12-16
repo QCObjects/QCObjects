@@ -4,9 +4,16 @@ on:
   push:
     tags:
       - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Annotated version tag to synchronize"
+        required: true
+        type: string
 
 jobs:
   build:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -21,6 +28,7 @@ jobs:
       - run: npm test
 
   publish-npm:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -47,3 +55,24 @@ jobs:
           else
             npm publish
           fi
+
+  release-metadata:
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && needs.publish-npm.result == 'success')) }}
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install command dependencies
+        run: npm i --legacy-peer-deps
+      - name: Synchronize GitHub Release metadata
+        run: npm run github:release -- "${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
