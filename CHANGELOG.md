@@ -1,3 +1,9 @@
+## v2.8.2
+
+	- build: require qcobjects-cli >=2.8.1 so self-hosted Core builds install
+	  the runtime framework and SDK packages needed by the CLI at startup;
+	  fixes the clean CI failure that prevented the 2.8.1 npm publish
+
 ## v2.8.1
 
 	- build: delegate the canonical Core pipeline to qcobjects build:core from
