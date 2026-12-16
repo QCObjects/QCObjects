@@ -1,3 +1,9 @@
+## v2.8.3
+
+	- release: delegate GitHub Release metadata synchronization to
+	  qcobjects-cli >=2.9.1, including post-publish provenance validation
+	  and manual backfill without republication
+
 ## v2.8.2
 
 	- build: require qcobjects-cli >=2.8.1 so self-hosted Core builds install
