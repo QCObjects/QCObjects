@@ -1,3 +1,9 @@
+## v2.8.4
+
+	- release: require qcobjects-cli >=2.9.2 so release metadata waits for
+	  registry propagation with bounded ten-minute retries before validating
+	  the exact package and provenance commit
+
 ## v2.8.3
 
 	- release: delegate GitHub Release metadata synchronization to
