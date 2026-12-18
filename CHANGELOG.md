@@ -1,3 +1,8 @@
+## v2.8.5
+
+	- docs: point all FOSSA badges at the maintained QCObjects/QCObjects
+	  project and filter their status and report links by license issues
+
 ## v2.8.4
 
 	- release: require qcobjects-cli >=2.9.2 so release metadata waits for
